@@ -1,0 +1,45 @@
+logLevel: info
+
+authMethod: internal
+authInternalUsers:
+  # Anonymous readers/publishers (LAN only for now).
+  - user: any
+    pass:
+    ips: []
+    permissions:
+      - action: publish
+      - action: read
+      - action: playback
+
+  # Localhost administrator (MediaMTX default).
+  - user: any
+    pass:
+    ips: ["127.0.0.1", "::1"]
+    permissions:
+      - action: api
+      - action: metrics
+      - action: pprof
+
+  # Adapter control-plane user.
+  - user: vms
+    pass: vms-api-7f3c9a1e2b6d4f80
+    ips: []
+    permissions:
+      - action: api
+      - action: read
+      - action: publish
+      - action: playback
+
+api: yes
+apiAddress: :9997
+
+rtspAddress: :8554
+hlsAddress: :8888
+hlsVariant: fmp4
+webrtcAddress: :8889
+
+# Advertise container/host interfaces to WebRTC clients on the LAN.
+webrtcIPsFromInterfaces: yes
+
+# Paths are added by the Node adapter through the MediaMTX API.
+paths: {}

@@ -1,0 +1,8 @@
+# Development/test dependencies (Stage 0+).
+# Stage 1 + Stage 2 automated tests pass on stdlib + pytest + PyYAML only;
+# runtime inference dependencies below are for the live GPU host.
+pytest>=8.0
+pytest-timeout>=2.3
+ruff>=0.6
+mypy>=1.11
+types-PyYAML>=6.0

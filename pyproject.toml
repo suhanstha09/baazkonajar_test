@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vms-vision"
+version = "0.0.0"
+description = "Single-node VMS person, vehicle, and license-plate pipeline (Stage 1 foundations + Stage 2 person/vehicle tracking MVP implemented; OCR/datasets/training pending)"
+readme = "docs/vision-pipeline/00-overview.md"
+requires-python = ">=3.11"
+authors = [{ name = "Sentinel VMS" }]
+dependencies = []
+
+# Stage 1 modules are stdlib-only (optional PyYAML for YAML config loading).
+# Runtime/inference dependencies are installed from requirements/ once Stage 2
+# is approved, after pinning versions for the RTX 5050 / CUDA 12.8+ /
+# TensorRT 10.x stack.
+[project.optional-dependencies]
+runtime = []
+train = []
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vms_vision"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "scripts"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

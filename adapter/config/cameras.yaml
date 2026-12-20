@@ -1,0 +1,195 @@
+nvrs:
+  tiandy:
+    name: Tiandy NVR
+    host: 192.168.1.3
+    port: 554
+    usernameEnv: TIANDY_USER
+    passwordEnv: TIANDY_PASS
+    transport: tcp
+
+  hikvision:
+    name: Hikvision NVR
+    host: 192.168.1.250
+    port: 554
+    usernameEnv: HIK_USER
+    passwordEnv: HIK_PASS
+    transport: tcp
+
+cameras:
+  # --- Tiandy NVR: 192.168.1.3 ---
+  - id: tiandy_01_bidrohi_chok
+    name: Bidrohi Chowk
+    nvr: tiandy
+    group: Tiandy
+    mainPath: /1/1
+    subPath: /1/2
+    codecs: { main: hevc, sub: hevc }
+
+  - id: tiandy_02_aakha_hospitle
+    name: Aakha Hospital
+    nvr: tiandy
+    group: Tiandy
+    mainPath: /2/1
+    subPath: /2/2
+    codecs: { main: hevc, sub: hevc }
+
+  - id: tiandy_03_janapath_chowk
+    name: Janapath Chowk
+    nvr: tiandy
+    group: Tiandy
+    mainPath: /3/1
+    subPath: /3/2
+    codecs: { main: hevc, sub: hevc }
+
+  - id: tiandy_04_nirvana_hotel
+    name: Nirvana Hotel
+    nvr: tiandy
+    group: Tiandy
+    mainPath: /4/1
+    subPath: /4/2
+    codecs: { main: hevc, sub: hevc }
+
+  - id: tiandy_06_devkota_chowk_ptz
+    name: Devkota Chowk PTZ
+    nvr: tiandy
+    group: Tiandy
+    mainPath: /6/1
+    subPath: /6/2
+    codecs: { main: hevc, sub: hevc }
+    ptz: true
+
+  - id: tiandy_07_milan_chowk_ptz
+    name: Milan Chowk PTZ
+    nvr: tiandy
+    group: Tiandy
+    mainPath: /7/1
+    subPath: /7/2
+    codecs: { main: hevc, sub: hevc }
+    ptz: true
+
+  - id: tiandy_08_cam_192_168_1_32
+    name: Camera 192.168.1.32
+    nvr: tiandy
+    group: Tiandy
+    mainPath: /8/1
+    subPath: /8/2
+    codecs: { main: hevc, sub: hevc }
+
+  - id: tiandy_09_bidhut_chowk
+    name: Bidhut Chowk
+    nvr: tiandy
+    group: Tiandy
+    mainPath: /9/1
+    subPath: /9/2
+    codecs: { main: hevc, sub: hevc }
+
+  - id: tiandy_10_mayadevi_tarkari_bazar
+    name: Mayadevi Tarkari Bazar
+    nvr: tiandy
+    group: Tiandy
+    mainPath: /10/1
+    subPath: /10/2
+    codecs: { main: hevc, sub: hevc }
+
+  - id: tiandy_12_udhyog_puri
+    name: Udhyog Puri
+    nvr: tiandy
+    group: Tiandy
+    mainPath: /12/1
+    subPath: /12/2
+    codecs: { main: hevc, sub: hevc }
+
+  - id: tiandy_17_cam_192_168_1_25
+    name: Camera 192.168.1.25
+    nvr: tiandy
+    group: Tiandy
+    mainPath: /17/1
+    subPath: /17/2
+    codecs: { main: hevc, sub: hevc }
+
+  - id: tiandy_19_cam_192_168_1_34
+    name: Camera 192.168.1.34
+    nvr: tiandy
+    group: Tiandy
+    mainPath: /19/1
+    subPath: /19/1?transmode=unicast&profile=vam
+    codecs: { main: hevc, sub: hevc }
+    notes: The vam profile returns main resolution; this channel has no true sub-stream.
+
+  - id: tiandy_20_cam_192_168_1_35
+    name: Camera 192.168.1.35
+    nvr: tiandy
+    group: Tiandy
+    mainPath: /20/1
+    subPath: /20/1?transmode=unicast&profile=vam
+    codecs: { main: hevc, sub: hevc }
+    notes: The vam profile returns main resolution; this channel has no true sub-stream.
+
+  - id: tiandy_21_cam_192_168_1_36
+    name: Camera 192.168.1.36
+    nvr: tiandy
+    group: Tiandy
+    mainPath: /21/1
+    subPath: /21/2
+    codecs: { main: hevc, sub: hevc }
+
+  - id: tiandy_22_cam_192_168_1_37
+    name: Camera 192.168.1.37
+    nvr: tiandy
+    group: Tiandy
+    mainPath: /22/1
+    subPath: /22/2
+    codecs: { main: hevc, sub: hevc }
+
+  - id: tiandy_23_cam_192_168_1_38
+    name: Camera 192.168.1.38
+    nvr: tiandy
+    group: Tiandy
+    mainPath: /23/1
+    subPath: /23/2
+    codecs: { main: hevc, sub: hevc }
+
+  # --- Hikvision NVR: 192.168.1.250 ---
+  - id: hik_01_cam_192_168_1_114
+    name: Hikvision 192.168.1.114
+    nvr: hikvision
+    group: Hikvision
+    mainPath: /Streaming/Channels/101
+    subPath: /Streaming/Channels/101
+    codecs: { main: hevc, sub: hevc }
+    notes: NVR answers 453 to the real sub-stream (102); grid uses main until the sub-stream is enabled on the NVR.
+
+  - id: hik_02_cam_192_168_1_115
+    name: Hikvision 192.168.1.115
+    nvr: hikvision
+    group: Hikvision
+    mainPath: /Streaming/Channels/201
+    subPath: /Streaming/Channels/201
+    codecs: { main: hevc, sub: hevc }
+    notes: NVR answers 453 to the real sub-stream (202); grid uses main until the sub-stream is enabled on the NVR.
+
+  - id: hik_03_cam_192_168_1_112
+    name: Hikvision 192.168.1.112
+    nvr: hikvision
+    group: Hikvision
+    mainPath: /Streaming/Channels/301
+    subPath: /Streaming/Channels/301
+    codecs: { main: hevc, sub: hevc }
+    notes: NVR answers 453 to the real sub-stream (302); grid uses main until the sub-stream is enabled on the NVR.
+
+  - id: hik_05_cam_192_168_1_64
+    name: Hikvision 192.168.1.64
+    nvr: hikvision
+    group: Hikvision
+    mainPath: /Streaming/Channels/501
+    subPath: /Streaming/Channels/502
+    codecs: { main: hevc, sub: hevc }
+    ptz: { driver: onvif, channel: 5 }
+    notes: Sub-stream verified HEVC 704x576; plays via the H.264 transcode. Default detection 'all' — this is the single AI-tracked feed.
+
+  # --- External embeds (no NVR, no MediaMTX paths) ---
+  - id: fleet_01_vehicle_live
+    name: Vehicle Live Camera
+    group: Fleet
+    embedUrl: https://camera.sapkotakushal.com.np/live.html
+    notes: Cartracker live page over Cloudflare Tunnel; reachable while the vehicle is online.

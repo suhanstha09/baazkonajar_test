@@ -1,0 +1,35 @@
+# Python / vision pipeline artifacts (Stage 0 skeleton)
+# This repository is not currently a git repo; these rules apply if it becomes
+# one and must not hide existing adapter/web sources.
+
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Vision runtime data (keep directory markers and READMEs)
+data/vision/clips/*
+!data/vision/clips/.gitkeep
+data/vision/crops/*
+!data/vision/crops/.gitkeep
+data/vision/plates/*
+!data/vision/plates/.gitkeep
+data/vision/events/*
+!data/vision/events/.gitkeep
+data/vision/datasets/*
+!data/vision/datasets/.gitkeep
+data/vision/runs/*
+!data/vision/runs/.gitkeep
+data/vision/models/*
+!data/vision/models/.gitkeep
+
+# Vision logs
+logs/vision/*
+!logs/vision/README.md
+
+# Local operator config (copy of config/vision.example.yaml)
+config/vision.yaml

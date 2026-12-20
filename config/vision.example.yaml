@@ -1,0 +1,209 @@
+# Sentinel VMS — vision pipeline configuration (EXAMPLE)
+#
+# Copy to config/vision.yaml and edit. This file is a safe starting point and
+# is validated by the Stage 1 config loader (config.py). The live service will
+# load config/vision.yaml at startup starting Stage 2.
+# Paths are relative to the repository root unless absolute.
+# Do not put credentials here. Camera inventory comes from the Node adapter.
+
+version: 1
+
+paths:
+  data_root: data/vision
+  clips_dir: data/vision/clips          # read-only recorder input (confirm A1)
+  crops_dir: data/vision/crops
+  plates_dir: data/vision/plates
+  events_dir: data/vision/events
+  datasets_dir: data/vision/datasets
+  runs_dir: data/vision/runs
+  models_dir: data/vision/models
+  logs_dir: logs/vision
+
+runtime:
+  # Local-only status endpoint for operators and scripts/soak_test.py.
+  status_host: 127.0.0.1
+  status_port: 3010
+  adapter_url: http://127.0.0.1:3002
+  mediamtx_rtsp_base: rtsp://127.0.0.1:8554
+  camera_poll_seconds: 30
+  log_level: info
+
+cameras:
+  # Empty include list means "all NVR cameras from the adapter".
+  # Embed cameras are always skipped.
+  include: []
+  exclude:
+    - fleet_01_vehicle_live
+  defaults:
+    enabled: true
+    detection_fps: 5
+    source: sub              # sub | main
+    plate_source: main       # main | sub (falls back to sub if main missing)
+    plate_enabled: true
+    zones_required: false
+  overrides:
+    hik_05_cam_192_168_1_64:
+      enabled: true
+      detection_fps: 8
+      source: sub
+      plate_source: main
+      plate_enabled: true
+    # Example: a camera that should not run vision at all
+    # tiandy_19_cam_192_168_1_34:
+    #   enabled: false
+
+queues:
+  frame_maxsize: 2            # per camera; latest-frame-wins (hard rule)
+  inference_ready_maxsize: 32
+  ocr_maxsize: 64
+  crop_save_maxsize: 32
+  event_maxsize: 512
+  dataset_maxsize: 16
+  telemetry_maxsize: 128
+
+gpu:
+  device: 0
+  vram_budget_mb: 5120        # target for the vision process (8 GB card)
+  vram_warn_mb: 6144
+  vram_hard_mb: 7168          # degrade before this
+  guard_interval_s: 5
+  batch_size: 8
+  batch_timeout_ms: 15
+  enable_fp16: true
+  fallback_cpu_on_error: false
+
+detector:
+  engine_path: data/vision/models/person_vehicle.engine
+  fallback_onnx_path: null
+  input_size: 640             # evaluate 960 for distant objects
+  confidence: 0.35
+  nms_iou: 0.5
+  max_detections: 100
+  classes: [person, bicycle, car, motorcycle, bus, truck]
+
+plate_detector:
+  enabled: true
+  engine_path: data/vision/models/plate.engine
+  fallback_onnx_path: web/public/models/plates/plate-small-quantized.onnx
+  input_size: 640
+  confidence: 0.35
+
+tracker:
+  kind: bytetrack             # bytetrack | botsort (only if justified)
+  track_high_thresh: 0.5
+  track_low_thresh: 0.1
+  new_track_thresh: 0.6
+  match_thresh: 0.8
+  track_buffer: 30
+  min_hits: 2
+  lost_ttl_ms: 1500
+  instant_confirm_confidence: 0.75
+
+zones:
+  require_match: true
+  anchor: bottom_center       # bottom_center | center
+  cameras: {}
+  # Example:
+  # cameras:
+  #   hik_05_cam_192_168_1_64:
+  #     - name: main_road
+  #       points: [[0.05, 0.55], [0.95, 0.55], [1.0, 1.0], [0.0, 1.0]]
+  #       labels: [car, truck, bus, motorcycle, bicycle, license_plate]
+  #     - name: sidewalk
+  #       points: [[0.0, 0.45], [1.0, 0.45], [1.0, 0.60], [0.0, 0.60]]
+  #       labels: [person]
+
+plate:
+  enabled: true
+  label: license_plate
+  gate:
+    min_confidence: 0.55
+    min_pixel_width: 48
+    min_pixel_height: 16
+    min_sharpness: 80.0       # variance of Laplacian; calibrate per camera
+    min_track_hits: 3
+    cooldown_ms: 15000
+    per_camera_per_minute: 60
+    dedupe_pending_per_track: true
+  crop:
+    padding_fraction: 0.12
+    upscale_min_width: 320
+    jpeg_quality: 90
+    save_crops: true
+    ttl_hours: 72
+
+ocr:
+  enabled: true
+  engine: paddleocr           # paddleocr | tesseract | fake (tests)
+  device: cpu                 # keep VRAM free for detection
+  languages: [en, ne]
+  timeout_ms: 4000
+  max_attempts: 2
+  circuit_breaker_failures: 10
+  circuit_breaker_cooldown_s: 60
+  aggregate:
+    min_reads: 2
+    min_agreement: 0.6
+    emit_confidence: 0.75
+    flush_on_track_end: true
+    window_ms: 20000
+    dedupe_ms: 60000
+  tesseract:
+    psm: 7
+  paddleocr:
+    use_angle_cls: true
+
+events:
+  sink: jsonl                 # jsonl | sqlite | adapter_webhook
+  jsonl_path: data/vision/events/events.jsonl
+  max_file_mb: 64
+  keep_files: 20
+  sqlite_path: data/vision/events/vision.sqlite
+  webhook_url: null           # future Stage 5; keep null until approved
+  # Minimum interval between periodic tracked_detection events for the same
+  # track. New/lost transitions are always emitted immediately; 0 = every frame.
+  track_emit_interval_ms: 1000
+
+retention:
+  enabled: true
+  sweep_interval_s: 60
+  min_free_gb: 50
+  emergency_free_gb: 20
+  max_deletes_per_sweep: 500
+  keep_model_versions: 2
+  categories:
+    crops:    { path: data/vision/crops,    max_gb: 40,  ttl_hours: 72 }
+    plates:   { path: data/vision/plates,   max_gb: 20,  ttl_hours: 720 }
+    events:   { path: data/vision/events,   max_gb: 5,   ttl_hours: 2160 }
+    logs:     { path: logs/vision,          max_gb: 5,   ttl_hours: 168 }
+    datasets: { path: data/vision/datasets, max_gb: 150, ttl_hours: 0, keep: true }
+    runs:     { path: data/vision/runs,     max_gb: 100, ttl_hours: 0, keep: true }
+
+telemetry:
+  log_interval_s: 5
+  log_path: logs/vision/telemetry.jsonl
+  max_file_mb: 32
+  keep_files: 10
+  latency_p95_warn_ms: 300
+  vram_warn_mb: 6144
+  vram_hard_mb: 7168
+  sample_queue_depth: true
+
+training:
+  # Offline only; the live service and training never share the GPU.
+  gpu_lock_path: data/vision/models/.gpu.lock
+  base_model: yolo11s.pt
+  imgsz: 640
+  batch: 8
+  epochs: 150
+  patience: 30
+  workers: 6
+  amp: true
+  keep_runs: 3
+
+dataset:
+  sample_fps: 1
+  max_frames_per_camera_per_day: 5000
+  split_ratios: [0.70, 0.15, 0.15]
+  split_seed: 42
+  class_names: [person, bicycle, car, motorcycle, bus, truck]

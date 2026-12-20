@@ -1,0 +1,126 @@
+{
+  "cameras": [
+    {
+      "group": "Tiandy",
+      "id": "tiandy_01_bidrohi_chok",
+      "name": "Bidrohi Chowk",
+      "online": false
+    },
+    {
+      "group": "Tiandy",
+      "id": "tiandy_02_aakha_hospitle",
+      "name": "Aakha Hospital",
+      "online": false
+    },
+    {
+      "group": "Tiandy",
+      "id": "tiandy_03_janapath_chowk",
+      "name": "Janapath Chowk",
+      "online": false
+    },
+    {
+      "group": "Tiandy",
+      "id": "tiandy_04_nirvana_hotel",
+      "name": "Nirvana Hotel",
+      "online": false
+    },
+    {
+      "group": "Tiandy",
+      "id": "tiandy_06_devkota_chowk_ptz",
+      "name": "Devkota Chowk PTZ",
+      "online": false
+    },
+    {
+      "group": "Tiandy",
+      "id": "tiandy_07_milan_chowk_ptz",
+      "name": "Milan Chowk PTZ",
+      "online": false
+    },
+    {
+      "group": "Tiandy",
+      "id": "tiandy_08_cam_192_168_1_32",
+      "name": "Camera 192.168.1.32",
+      "online": false
+    },
+    {
+      "group": "Tiandy",
+      "id": "tiandy_09_bidhut_chowk",
+      "name": "Bidhut Chowk",
+      "online": false
+    },
+    {
+      "group": "Tiandy",
+      "id": "tiandy_10_mayadevi_tarkari_bazar",
+      "name": "Mayadevi Tarkari Bazar",
+      "online": false
+    },
+    {
+      "group": "Tiandy",
+      "id": "tiandy_12_udhyog_puri",
+      "name": "Udhyog Puri",
+      "online": false
+    },
+    {
+      "group": "Tiandy",
+      "id": "tiandy_17_cam_192_168_1_25",
+      "name": "Camera 192.168.1.25",
+      "online": false
+    },
+    {
+      "group": "Tiandy",
+      "id": "tiandy_19_cam_192_168_1_34",
+      "name": "Camera 192.168.1.34",
+      "online": false
+    },
+    {
+      "group": "Tiandy",
+      "id": "tiandy_20_cam_192_168_1_35",
+      "name": "Camera 192.168.1.35",
+      "online": false
+    },
+    {
+      "group": "Tiandy",
+      "id": "tiandy_21_cam_192_168_1_36",
+      "name": "Camera 192.168.1.36",
+      "online": false
+    },
+    {
+      "group": "Tiandy",
+      "id": "tiandy_22_cam_192_168_1_37",
+      "name": "Camera 192.168.1.37",
+      "online": false
+    },
+    {
+      "group": "Tiandy",
+      "id": "tiandy_23_cam_192_168_1_38",
+      "name": "Camera 192.168.1.38",
+      "online": false
+    },
+    {
+      "group": "Hikvision",
+      "id": "hik_01_cam_192_168_1_114",
+      "name": "Hikvision 192.168.1.114",
+      "online": false
+    },
+    {
+      "group": "Hikvision",
+      "id": "hik_02_cam_192_168_1_115",
+      "name": "Hikvision 192.168.1.115",
+      "online": false
+    },
+    {
+      "group": "Hikvision",
+      "id": "hik_03_cam_192_168_1_112",
+      "name": "Hikvision 192.168.1.112",
+      "online": false
+    },
+    {
+      "group": "Hikvision",
+      "id": "hik_05_cam_192_168_1_64",
+      "name": "Hikvision 192.168.1.64",
+      "online": false
+    }
+  ],
+  "fetched_at_wall": 1797763465.7045453,
+  "schema_version": 1
+}

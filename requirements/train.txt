@@ -1,0 +1,24 @@
+# Planned offline training/export dependencies (Stage 4).
+#
+# NOT INSTALLED YET — Stage 0 skeleton only.
+# Use a separate venv (e.g. .venv-train) and never run training while the live
+# vision service holds the GPU (see docs/vision-pipeline/07-training-and-export.md).
+#
+# Blackwell / RTX 5050 (sm_120) needs recent CUDA builds. Install PyTorch from
+# the cu128 (or newer) wheel index, then pin every version in the run metadata.
+
+# torch>=2.7                   # install from the matching cu128+ wheel index
+# torchvision>=0.22
+# ultralytics>=8.3             # AGPL-3.0; confirm license decision Q-001
+# opencv-python>=4.10
+# numpy>=1.26
+# PyYAML>=6.0
+# onnx>=1.17
+# onnxslim>=0.1
+# tensorrt>=10.0               # export/eval; Windows users: prefer WSL2/Linux
+# pandas>=2.2                  # metrics/reporting
+# tqdm>=4.66
+# matplotlib>=3.9              # training curves (optional)
+
+# Alternative permissive detector stack (if AGPL is not acceptable):
+# - D-FINE / RT-DETR / YOLOX training repos (install per their instructions)

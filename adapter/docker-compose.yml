@@ -1,0 +1,47 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:latest-ffmpeg
+    container_name: vms-mediamtx
+    restart: unless-stopped
+    ports:
+      - "8554:8554"
+      - "8888:8888"
+      - "8889:8889"
+      - "9997:9997"
+      - "8189:8189/udp"
+    volumes:
+      - ./mediamtx.yml:/mediamtx.yml:ro
+    networks:
+      default: null
+
+  adapter:
+    build: .
+    container_name: vms-adapter
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./config:/app/config:ro
+    environment:
+      MEDIAMTX_API_URL: http://mediamtx:9997
+      PORT: 3000
+    ports:
+      - "3002:3000"
+    depends_on:
+      - mediamtx
+
+  web:
+    build: ../web
+    container_name: vms-web
+    restart: unless-stopped
+    environment:
+      ADAPTER_URL: http://adapter:3000
+      PORT: 3000
+      NODE_ENV: production
+    ports:
+      - "3000:3000"
+    depends_on:
+      - adapter
+
+networks:
+  default:
+    driver: bridge

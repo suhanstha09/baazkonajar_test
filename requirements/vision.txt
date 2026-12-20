@@ -1,0 +1,33 @@
+# Runtime dependencies (Stage 2+).
+#
+# NOT INSTALLED/PINNED YET — Stage 2 modules import heavy dependencies lazily
+# (Ultralytics/TensorRT/ONNX Runtime/PyAV/NumPy/OpenCV/pynvml) so the automated
+# test suite runs with fakes on stdlib + pytest + PyYAML. Pin exact versions on
+# the RTX 5050 host after verifying the Blackwell (sm_120) stack: CUDA 12.8+,
+# PyTorch cu128+ wheels, TensorRT 10.x, and the chosen detector/OCR engines.
+#
+# Keep the runtime venv separate from the training venv (requirements/train.txt).
+
+# Core
+numpy>=1.26
+opencv-python-headless>=4.10
+PyYAML>=6.0
+pynvml>=11.5
+
+# RTSP ingest / decode
+av>=12.0                     # PyAV (FFmpeg bindings)
+# ffmpeg is a system/binary dependency; verify its license for distribution.
+
+# Detection runtime (choose one path; do not install both by default)
+# ultralytics>=8.3           # loads YOLO weights/engines; pulls torch
+# onnxruntime-gpu>=1.19      # ONNX fallback; CUDA provider
+# tensorrt>=10.0             # usually installed from NVIDIA packages, not PyPI
+
+# OCR (CPU by default)
+# paddleocr>=2.8             # preferred candidate; verify Nepali/Devanagari support
+# paddlepaddle>=2.6
+# pytesseract>=0.3.13        # fallback; requires the Tesseract binary + eng/nep data
+
+# Local status endpoint (optional; stdlib http.server may suffice)
+# uvicorn>=0.30
+# fastapi>=0.115

@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #edf1f7;
+  --color-ink-900: #ffffff;
+  --color-panel: #ffffff;
+  --color-panel-raised: #f1f5f9;
+  --color-line: #d3dce8;
+  --color-accent: #0b5cad;
+  --color-navy-950: #041e5e;
+  --color-navy-800: #00296b;
+  --color-flag-blue: #003893;
+  --color-flag-red: #dc143c;
+  --color-gold: #c9a227;
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", ui-sans-serif, system-ui,
+    -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "Cascadia Code", "JetBrains Mono", ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--color-ink-950);
+  color: #1e293b;
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #0b5cad;
+  color: #ffffff;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #b9c4d4 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #b9c4d4;
+  border: 2px solid var(--color-ink-950);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #93a3bb;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.player-shell:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  border-radius: 0;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.25s ease-out both;
+}
