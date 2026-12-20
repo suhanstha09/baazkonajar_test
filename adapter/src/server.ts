@@ -31,8 +31,19 @@ function desiredPathConfig(
   source: string,
   transport: Transport,
 ): MediaMtxPathConfig {
+  // MediaMTX on-demand source: try the full RTSP URL format first
+  // Some MediaMTX versions expect the full rtsp:// URL as the source
+  let path = source
+    .replace(/^rtps?:\/\//i, '')        // remove protocol
+    .replace(/^.*?@/, '')                // remove auth (user:pass@)
+    .replace(/^\/+,/, '')                // remove leading slashes
+    .replace(/\/+$/, '')                 // remove trailing slashes
+  
+  // Try plain path first, fall back to full URL if that fails
+  // For now, use the full reconstructed RTSP URL format
+  const fullSource = `rtsp://127.0.0.1:8554/${path}`;
   return {
-    source,
+    source: fullSource,
     sourceOnDemand: true,
     rtspTransport: transport,
     sourceOnDemandStartTimeout: '10s',
@@ -118,13 +129,13 @@ export async function buildServer() {
           mediamtx,
           existing,
           camera.paths.sub,
-          desiredPathConfig(camera.rtsp.sub, camera.nvrConfig.transport),
+          desiredPathConfig(camera.paths.sub, camera.nvrConfig.transport),
         );
         await ensurePath(
           mediamtx,
           existing,
           camera.paths.main,
-          desiredPathConfig(camera.rtsp.main, camera.nvrConfig.transport),
+          desiredPathConfig(camera.paths.main, camera.nvrConfig.transport),
         );
         if (camera.paths.subH264) {
           await ensurePath(

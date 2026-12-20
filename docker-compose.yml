@@ -19,6 +19,8 @@ services:
     container_name: vms-adapter
     restart: unless-stopped
     env_file: ./adapter/.env
+    environment:
+      - MEDIUMTX_HLS_PORT=8889
     volumes:
       - ./adapter/config:/app/config:ro
     ports:
